@@ -121,13 +121,13 @@ export const links = [
   {
     title: 'GitHub', // 화면에 보이는 이름
     sub: 'github.com/jannerf', // 작은 설명 글씨
-    url: 'https://github.com/jannerf', // ← 실제 주소로 바꾸세요
+    url: 'https://github.com/Jannerf-43/Son_Portfoliof', // ← 실제 주소로 바꾸세요
     icon: 'github', // 아이콘: "github" 또는 "team"
   },
   {
     title: '기말고사 팀과제',
     sub: '웹 프로그래밍 기말 팀 프로젝트',
-    url: 'https://github.com/jannerf/team-project', // ← 실제 주소로 바꾸세요
+    url: 'https://owasp-safari.vercel.app/index.html', // ← 실제 주소로 바꾸세요
     icon: 'team',
   },
 ]
