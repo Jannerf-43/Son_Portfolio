@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Mypage — Jannerf.Blog</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/mypage.css" />
+</head>
+<body data-view="mypage">
+
+<div class="grain"></div>
+<div id="topbar-root"></div>
+
+<section class="view" id="view-mypage">
+  <div class="my-bg"></div>
+  <div class="my-wrap">
+    <div class="avatar" id="myAvatar"></div>
+    <h1 class="my-name" id="myName"></h1>
+    <p class="my-role" id="myRole"></p>
+    <a class="my-email" id="myEmail" href="#"></a>
+    <p class="my-bio" id="myBio"></p>
+
+    <div class="my-stats" id="myStats"><!-- filled by JS --></div>
+
+    <div class="links-block">
+      <p class="links-label">Links</p>
+      <!-- ✏️ 링크 내용(GitHub·팀과제)은 js/data/profile.js 의 `links` 에서 수정하세요 -->
+      <div id="linkList"><!-- filled by JS --></div>
+    </div>
+
+    <div class="links-block">
+      <p class="links-label">웹 프로그래밍 공부 사이트</p>
+      <!-- ✏️ 공부 사이트 3개는 js/data/profile.js 의 `studySites` 에서 수정하세요 -->
+      <div class="study-grid" id="studyGrid"><!-- filled by JS --></div>
+    </div>
+
+    <div class="my-cta">
+      <a class="to-blog" href="blog.html">📖 블로그로 이동 →</a>
+      <a class="to-pf" href="portfolio.html">⚡ 포트폴리오 보기 →</a>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="js/pages/mypage.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* ============================================================
+   base.css — shared across all pages
+   tokens (swapped by body[data-view]) · reset · topbar · grain · responsive
+   ============================================================ */
+
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; height:100%; }
+body{
+  overflow:hidden;                 /* default; views handle their own scroll */
+  background:#06080d;
+  color:#e8eef6;
+  font-family:"IBM Plex Sans KR", system-ui, sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overscroll-behavior:none;
+}
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; }
+a{ color:inherit; text-decoration:none; }
+::selection{ background:rgba(53,224,201,.28); }
+
+/* ---- theme tokens, swapped by body[data-view] ---- */
+body[data-view="blog"]{
+  --bg:#FBF5EC; --bg2:#F6ECDD; --surface:#FFFDFA; --surface-2:#FFF7EC;
+  --text:#2A2018; --muted:#9a8a76; --soft:#bdae9a;
+  --line:#ecdfcd;
+  --accent:#CE6A2C; --accent-2:#E08A3C; --accent-ink:#fff;
+  --grain:.05;
+}
+body[data-view="portfolio"], body[data-view="mypage"]{
+  --bg:#06080d; --bg2:#080c14; --surface:#0d1422; --surface-2:#101a2b;
+  --text:#E9F1FA; --muted:#7e92ab; --soft:#566880;
+  --line:#192334;
+  --accent:#35E0C9; --accent-2:#27c8e8; --accent-ink:#04130f;
+  --grain:.04;
+}
+body[data-view="index"]{ --accent:#35E0C9; }
+
+/* film grain overlay (subtle) */
+.grain{
+  position:fixed; inset:0; z-index:5; pointer-events:none; opacity:var(--grain,.05);
+  mix-blend-mode:soft-light; transition:opacity .6s ease;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* ============================ TOP BAR ============================ */
+:root{ --topbar-h:66px; }
+.topbar{
+  position:fixed; top:0; left:0; right:0; height:var(--topbar-h); z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 clamp(16px,4vw,40px);
+  transition:background .55s ease, border-color .55s ease, color .4s ease, backdrop-filter .4s ease;
+  border-bottom:1px solid transparent;
+}
+.brand{
+  font-family:"Syne",sans-serif; font-weight:800; letter-spacing:-.02em;
+  font-size:clamp(17px,2vw,20px); display:flex; align-items:baseline; gap:1px;
+  padding:6px 4px; line-height:1; transition:color .4s ease, transform .25s ease;
+}
+.brand:hover{ transform:translateY(-1px); }
+.brand .dot{ color:var(--accent); }
+.brand .tld{ font-weight:600; opacity:.78; }
+
+.nav-links{ display:flex; align-items:center; gap:clamp(4px,1.4vw,10px); }
+.nav-links a{
+  position:relative; font-size:13.5px; font-weight:500; letter-spacing:.01em;
+  padding:9px 12px; border-radius:999px; transition:color .25s, background .25s;
+  font-family:"JetBrains Mono", monospace; text-transform:uppercase;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:12px; right:12px; bottom:5px; height:1.5px;
+  background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .3s ease;
+}
+.nav-links a:hover::after{ transform:scaleX(1); }
+.nav-links a.is-active{ color:var(--accent); }
+.nav-links a.is-active::after{ transform:scaleX(1); }
+
+/* topbar look per view */
+body[data-view="index"] .topbar{ background:transparent; color:#fff; }
+body[data-view="index"] .topbar .brand{ color:#fff; }
+body[data-view="index"] .topbar .nav-links a{ color:rgba(255,255,255,.82); }
+body[data-view="index"] .topbar .nav-links a::after{ background:#fff; }
+
+body[data-view="blog"] .topbar{
+  background:rgba(251,245,236,.72); backdrop-filter:blur(14px) saturate(1.2);
+  border-color:rgba(206,106,44,.14); color:var(--text);
+}
+body[data-view="blog"] .topbar .brand{ color:var(--text); }
+body[data-view="blog"] .topbar .nav-links a{ color:#6b5d4d; }
+
+body[data-view="portfolio"] .topbar, body[data-view="mypage"] .topbar{
+  background:rgba(7,10,16,.55); backdrop-filter:blur(16px) saturate(1.2);
+  border-color:rgba(53,224,201,.12); color:var(--text);
+}
+body[data-view="portfolio"] .topbar .brand, body[data-view="mypage"] .topbar .brand{ color:#eaf2fb; }
+body[data-view="portfolio"] .topbar .nav-links a, body[data-view="mypage"] .topbar .nav-links a{ color:#9fb1c8; }
+
+/* ============================ PAGE VIEW ============================ */
+/* Each page renders exactly ONE .view, pinned full-screen, managing its
+   own scroll. (In the old single-file SPA these were toggled; now every
+   HTML file simply contains its own single view.) */
+.view{ position:fixed; inset:0; z-index:2; }
+
+/* ============================ responsive ============================ */
+.menu-toggle{ display:none; }
+.sidebar-scrim{ display:none; }
+
+@media (max-width:920px){
+  :root{ --topbar-h:58px; }
+  .blog-wrap{ grid-template-columns:1fr; }
+  .sidebar{
+    position:fixed; top:0; left:0; bottom:0; width:280px; z-index:1400;
+    background:var(--surface); padding:calc(var(--topbar-h) + 24px) 22px 30px;
+    transform:translateX(-104%); transition:transform .4s cubic-bezier(.2,.7,.2,1);
+    box-shadow:24px 0 60px -30px rgba(0,0,0,.4); overflow-y:auto; border-right:1px solid var(--line);
+  }
+  body.sidebar-open .sidebar{ transform:none; }
+  .sidebar-scrim{
+    display:block; position:fixed; inset:0; z-index:1300; background:rgba(20,12,5,.4);
+    opacity:0; visibility:hidden; transition:opacity .3s, visibility .3s;
+  }
+  body.sidebar-open .sidebar-scrim{ opacity:1; visibility:visible; }
+  .menu-toggle{
+    display:inline-flex; align-items:center; gap:9px; margin-bottom:22px;
+    padding:11px 16px; border-radius:12px; border:1px solid var(--line); background:var(--surface);
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em; color:var(--text);
+    text-transform:uppercase;
+  }
+  .post-grid{ grid-template-columns:1fr; }
+  .skill-cols{ grid-template-columns:1fr; gap:26px; }
+  .proj-list{ grid-template-columns:1fr; }
+  .cert-list{ grid-template-columns:1fr; }
+  .about-grid{ grid-template-columns:1fr; }
+  .pf-dots{ display:none; }
+  .nav-links a{ padding:8px 9px; font-size:11.5px; }
+}
+@media (max-width:560px){
+  .nav-links a{ font-size:10.5px; padding:7px 7px; letter-spacing:0; }
+  .brand{ font-size:16px; }
+  .study-grid{ grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  #view-portfolio{ scroll-behavior:auto; }
+}
